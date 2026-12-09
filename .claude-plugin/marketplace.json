@@ -1,0 +1,24 @@
+{
+  "name": "mac-network-skill",
+  "owner": {
+    "name": "Dhananjay Bhosale"
+  },
+  "metadata": {
+    "description": "An agent skill that finds out why a home network is slow and fixes it safely, on a Mac with an ASUS router.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "network",
+      "source": "./",
+      "strict": false,
+      "description": "Find out why the home network is slow and fix it safely. Measures the Mac's Wi-Fi, ping and DNS, reads an ASUS router, ranks the causes, and changes router settings only after a dry run and your yes, with a backup and an undo.",
+      "version": "0.1.0",
+      "repository": "https://github.com/DhananjayBhosale/mac-network-skill",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["network", "wifi", "router", "asus", "bufferbloat", "macos", "diagnostics"],
+      "skills": ["./skills/network"]
+    }
+  ]
+}

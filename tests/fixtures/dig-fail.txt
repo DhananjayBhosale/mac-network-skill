@@ -1,0 +1,2 @@
+; <<>> DiG 9.10.6 <<>> apple.com
+;; connection timed out; no servers could be reached

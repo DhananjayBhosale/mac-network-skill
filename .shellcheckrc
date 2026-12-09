@@ -1,0 +1,5 @@
+# ShellCheck settings for this repository.
+# ls is used only on files this skill names itself.
+disable=SC2012
+source-path=SCRIPTDIR
+external-sources=true

@@ -1,0 +1,14 @@
+# Private, machine-specific notes. Never commit them.
+local.md
+*.local.md
+
+# Real captures from a router or a Mac. Never commit them: they hold MAC addresses,
+# network names and device names. Only redacted fixtures belong in tests/fixtures/.
+tests/fixtures/live/
+*.capture
+
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/

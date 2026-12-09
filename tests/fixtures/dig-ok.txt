@@ -1,0 +1,6 @@
+; <<>> DiG 9.10.6 <<>> apple.com
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 4242
+;; Query time: 23 msec
+;; SERVER: 192.168.1.1#53(192.168.1.1)

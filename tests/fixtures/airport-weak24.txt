@@ -1,0 +1,36 @@
+Wi-Fi:
+
+      Interfaces:
+        en0:
+          Status: Connected
+          Current Network Information:
+            HomeNet:
+              PHY Mode: 802.11n
+              Channel: 6 (2GHz, 40MHz)
+              Network Type: Infrastructure
+              Security: WPA2 Personal
+              Signal / Noise: -79 dBm / -90 dBm
+              Transmit Rate: 26
+              MCS Index: 3
+          Other Local Wi-Fi Networks:
+            Neighbour-A:
+              PHY Mode: 802.11b/g/n
+              Channel: 6 (2GHz, 20MHz)
+              Signal / Noise: -60 dBm / -92 dBm
+            Neighbour-B:
+              Channel: 6 (2GHz, 20MHz)
+            Neighbour-C:
+              Channel: 4 (2GHz, 20MHz)
+            Neighbour-D:
+              Channel: 8 (2GHz, 20MHz)
+            Neighbour-E:
+              Channel: 7 (2GHz, 40MHz)
+            Neighbour-F:
+              Channel: 11 (2GHz, 20MHz)
+            Neighbour-G:
+              Channel: 1 (2GHz, 20MHz)
+            Neighbour-I:
+              Channel: 6 (2GHz, 20MHz)
+              Signal / Noise: -88 dBm / -92 dBm
+            Neighbour-H:
+              Channel: 52 (5GHz, 80MHz)

@@ -1,0 +1,44 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck and jq if missing
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then
+            command -v shellcheck >/dev/null || brew install shellcheck
+            command -v jq >/dev/null || brew install jq
+          else
+            missing=""
+            for t in shellcheck jq; do command -v "$t" >/dev/null || missing="$missing $t"; done
+            if [ -n "$missing" ]; then sudo apt-get update -q && sudo apt-get install -y -q $missing; fi
+          fi
+
+      - name: ShellCheck
+        run: |
+          shellcheck --version
+          shellcheck skills/network/scripts/*.sh tests/*.sh
+
+      - name: Tests
+        run: tests/run.sh
+
+      - name: Tests with the system bash 3.2 (macOS)
+        if: runner.os == 'macOS'
+        run: TEST_BASH=/bin/bash /bin/bash tests/run.sh

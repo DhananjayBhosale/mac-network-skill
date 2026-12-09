@@ -1,0 +1,6 @@
+==== SUMMARY ====
+Upload capacity: 21.088 Mbps
+Download capacity: 1.2 Gbps
+Upload flows: 12
+Download flows: 12
+Responsiveness: Low (150 RPM)

@@ -1,0 +1,5 @@
+{"get_clientlist":{"02:00:00:00:00:10":{"type":"0","name":"Laptop-A","nickName":"","ip":"192.168.1.10","mac":"02:00:00:00:00:10","vendor":"Apple","isWL":"2","isOnline":"1","rssi":"-45","curTx":"1200","curRx":"1134"},
+"02:00:00:00:00:11":{"type":"0","name":"Phone-B","nickName":"Kitchen phone","ip":"192.168.1.11","mac":"02:00:00:00:00:11","vendor":"","isWL":"1","isOnline":"1","rssi":"-78","curTx":"26","curRx":"13"},
+"02:00:00:00:00:12":{"type":"0","name":"Desktop-C","nickName":"","ip":"192.168.1.12","mac":"02:00:00:00:00:12","vendor":"","isWL":"0","isOnline":"1","rssi":"","curTx":"","curRx":""},
+"02:00:00:00:00:13":{"type":"0","name":"Old-D","nickName":"","ip":"192.168.1.13","mac":"02:00:00:00:00:13","vendor":"","isWL":"2","isOnline":"0","rssi":"-85","curTx":"6","curRx":"6"},
+"maclist":["02:00:00:00:00:10","02:00:00:00:00:11","02:00:00:00:00:12","02:00:00:00:00:13"],"ClientAPILevel":"2"}}

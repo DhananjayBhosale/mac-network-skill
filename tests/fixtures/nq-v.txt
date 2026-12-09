@@ -1,0 +1,53 @@
+==== Verbose Results ====
+---
+Capacity:
+---
+   Uplink capacity: 108.963 Mbps
+      Accuracy: High
+      Uplink bytes transferred: 163.188 MB
+      Uplink Flow count: 14
+   Downlink capacity: 172.572 Mbps
+      Accuracy: High
+      Downlink bytes transferred: 296.386 MB
+      Downlink Flow count: 7
+---
+Latency:
+---
+   Idle Latency:
+      804 RPM (74.535 milliseconds)
+         Transport: 879 RPM (68.250 milliseconds)
+         Security: 713 RPM (84.125 milliseconds)
+         HTTP: 842 RPM (71.230 milliseconds)
+      Accuracy: High
+   Responsiveness: Medium
+      340 RPM (176.426 milliseconds)
+         Transport: 483 RPM (124.129 milliseconds)
+         Security: 458 RPM (130.743 milliseconds)
+         HTTP: 466 RPM (128.525 milliseconds)
+         HTTP loaded: 186 RPM (322.500 milliseconds)
+      Accuracy: High
+---
+Protocols Used:
+---
+    HTTP/2: 100%
+---
+Transport-layer info:
+---
+    ECN Disabled: 100%, L4S Disabled: 100%
+---
+Other Info:
+---
+   Test Endpoint: edge.example.net
+   Interface: en0
+   Start: 2026-12-09 17:02:16.310
+   End: 2026-12-09 17:02:30.936
+   Duration: 14.63s
+   Downlink Phase Length: 13.80s
+   Uplink Phase Length: 13.80s
+   OS Version: Version 27.2.1 (Build 26B131)
+
+==== SUMMARY ====
+Uplink capacity: 108.963 Mbps
+Downlink capacity: 172.572 Mbps
+Responsiveness: Medium (176.426 milliseconds | 340 RPM)
+Idle Latency: 74.535 milliseconds | 804 RPM

@@ -1,0 +1,4 @@
+{
+"cpu_usage":{"cpu1_total":"1000400","cpu1_usage":"200040","cpu2_total":"1000400","cpu2_usage":"300060","cpu3_total":"1000400","cpu3_usage":"100020","cpu4_total":"1000400","cpu4_usage":"100020"},
+"netdev":{"INTERNET_rx":"0x10100000","INTERNET_tx":"0x01010000","WIRED_rx":"0x2","WIRED_tx":"0x2"}
+}

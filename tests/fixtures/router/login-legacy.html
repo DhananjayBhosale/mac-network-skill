@@ -1,0 +1,10 @@
+<html><head><title>ASUS Login</title>
+<script>
+var login_info = tryParseJSON('{ "lock_time": -1, "error_status": 1, "last_time_lock_warning": 0, "error_num": 0, "page": "index.asp" }');
+var ui_support = [{ "mssid": 1, "11AX": 1, "captcha": 2, "bwdpi": 2, "adaptive_qos": 1 }][0];
+function preLogin(){ fetch('get_Nonce.cgi', {method: 'POST'}) }
+</script></head><body>
+<form method="post" name="form" action="login.cgi" target="">
+<input type="hidden" name="login_authorization" value="">
+<div class="prod_madelName">RT-EXAMPLE Pro</div>
+</form></body></html>
