@@ -4,6 +4,9 @@
 # Nothing touches the real network, Keychain or router.
 
 set -u
+# CI runners can start processes with SIGPIPE ignored; test under the same
+# condition, so a "producer | head" that never ends shows up here too.
+trap "" PIPE
 
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 SCRIPTS="$REPO/skills/network/scripts"

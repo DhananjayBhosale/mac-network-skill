@@ -88,7 +88,15 @@ rcurl() {
     -b "$JAR" -c "$JAR" "$@"
 }
 
-rand() { LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom 2>/dev/null | head -c "$1"; }
+# rand N - N random letters and digits. The input is bounded: with SIGPIPE ignored
+# (as on some CI runners), "tr < /dev/urandom | head" would never end.
+rand() {
+  _r=""
+  while [ "${#_r}" -lt "$1" ]; do
+    _r="$_r$(head -c 512 /dev/urandom | LC_ALL=C tr -dc 'A-Za-z0-9')"
+  done
+  printf '%s' "$_r" | cut -c "1-$1"
+}
 sha256_hex() {
   if have shasum; then shasum -a 256 | awk '{print $1}'
   elif have sha256sum; then sha256sum | awk '{print $1}'
