@@ -2,29 +2,29 @@
 ---
 Capacity:
 ---
-   Uplink capacity: 108.963 Mbps
+   Uplink capacity: 50.000 Mbps
       Accuracy: High
-      Uplink bytes transferred: 163.188 MB
-      Uplink Flow count: 14
-   Downlink capacity: 172.572 Mbps
+      Uplink bytes transferred: 80.000 MB
+      Uplink Flow count: 12
+   Downlink capacity: 100.000 Mbps
       Accuracy: High
-      Downlink bytes transferred: 296.386 MB
-      Downlink Flow count: 7
+      Downlink bytes transferred: 160.000 MB
+      Downlink Flow count: 8
 ---
 Latency:
 ---
    Idle Latency:
-      804 RPM (74.535 milliseconds)
-         Transport: 879 RPM (68.250 milliseconds)
-         Security: 713 RPM (84.125 milliseconds)
-         HTTP: 842 RPM (71.230 milliseconds)
+      3000 RPM (20.000 milliseconds)
+         Transport: 3000 RPM (20.000 milliseconds)
+         Security: 3000 RPM (20.000 milliseconds)
+         HTTP: 3000 RPM (20.000 milliseconds)
       Accuracy: High
    Responsiveness: Medium
-      340 RPM (176.426 milliseconds)
-         Transport: 483 RPM (124.129 milliseconds)
-         Security: 458 RPM (130.743 milliseconds)
-         HTTP: 466 RPM (128.525 milliseconds)
-         HTTP loaded: 186 RPM (322.500 milliseconds)
+      462 RPM (130.000 milliseconds)
+         Transport: 500 RPM (120.000 milliseconds)
+         Security: 500 RPM (120.000 milliseconds)
+         HTTP: 500 RPM (120.000 milliseconds)
+         HTTP loaded: 200 RPM (300.000 milliseconds)
       Accuracy: High
 ---
 Protocols Used:
@@ -39,15 +39,15 @@ Other Info:
 ---
    Test Endpoint: edge.example.net
    Interface: en0
-   Start: 2026-12-09 17:02:16.310
-   End: 2026-12-09 17:02:30.936
-   Duration: 14.63s
-   Downlink Phase Length: 13.80s
-   Uplink Phase Length: 13.80s
-   OS Version: Version 27.2.1 (Build 26B131)
+   Start: 2026-01-01 12:00:00.000
+   End: 2026-01-01 12:00:15.000
+   Duration: 15.00s
+   Downlink Phase Length: 14.00s
+   Uplink Phase Length: 14.00s
+   OS Version: Version 27.0 (Build 00A000)
 
 ==== SUMMARY ====
-Uplink capacity: 108.963 Mbps
-Downlink capacity: 172.572 Mbps
-Responsiveness: Medium (176.426 milliseconds | 340 RPM)
-Idle Latency: 74.535 milliseconds | 804 RPM
+Uplink capacity: 50.000 Mbps
+Downlink capacity: 100.000 Mbps
+Responsiveness: Medium (130.000 milliseconds | 462 RPM)
+Idle Latency: 20.000 milliseconds | 3000 RPM

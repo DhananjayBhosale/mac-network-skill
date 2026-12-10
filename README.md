@@ -46,7 +46,7 @@ The router script cannot write these settings at all. They are not on its allow-
 
 ## Sample report
 
-Illustrative output. The numbers are examples.
+Illustrative output. The numbers are made up.
 
 ```text
 Network check, 2026-12-09 20:14 (deep, read-only)
@@ -54,12 +54,12 @@ Network check, 2026-12-09 20:14 (deep, read-only)
 Your network is slow mainly because latency jumps when the line is busy (bufferbloat).
 
 What was measured
-  Wi-Fi at this Mac: 5 GHz channel 149, 80 MHz, 802.11ax; signal -36 dBm, 59 dB above the noise; link 1200 Mbps
-  Speed: 173 Mbps down, 109 Mbps up; latency 75 ms idle, 176 ms when the line is busy
+  Wi-Fi at this Mac: 5 GHz channel 36, 80 MHz, 802.11ax; signal -50 dBm, 45 dB above the noise; link 1200 Mbps
+  Speed: 100 Mbps down, 50 Mbps up; latency 20 ms idle, 130 ms when the line is busy
 
 Causes, most likely first
   1. [strong] Latency jumps when the line is busy (bufferbloat)
-     Evidence: Latency rises from 75 ms when idle to 176 ms when the line is busy (+101 ms; 340 round trips per minute) ...
+     Evidence: Latency rises from 20 ms when idle to 130 ms when the line is busy (+110 ms; 462 round trips per minute) ...
      What helps: Turn on Adaptive QoS with bandwidth limits just below the measured speed.
      Router fix: qos-adaptive
 
@@ -154,7 +154,7 @@ scripts/network.sh watch --minutes 60 --every 5
 Optional: `~/.config/network-skill/config`, plain `NAME=value` lines. The file is read, never run.
 
 ```text
-ROUTER_URL=http://192.168.50.1   # default: the Mac's default gateway
+ROUTER_URL=http://192.168.50.1   # the ASUS default address; default: the Mac's default gateway
 ROUTER_USER=admin                # default: the account of the Keychain item
 PLAN_DOWN_MBPS=300               # your internet plan, to spot a slow line
 PLAN_UP_MBPS=100

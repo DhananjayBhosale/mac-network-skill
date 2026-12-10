@@ -8,8 +8,8 @@ Wi-Fi:
           Card Type: Wi-Fi  (0x14E4, 0x4388)
           Firmware Version: wl0: Example
           MAC Address: 02:00:00:00:00:01
-          Locale: ETSI
-          Country Code: IN
+          Locale: FCC
+          Country Code: US
           Supported PHY Modes: 802.11 a/b/g/n/ac/ax
           Supported Channels: 1 (2GHz), 6 (2GHz), 36 (5GHz), 149 (5GHz)
           Wake On Wireless: Supported
@@ -18,11 +18,11 @@ Wi-Fi:
           Current Network Information:
             HomeNet:
               PHY Mode: 802.11ax
-              Channel: 149 (5GHz, 80MHz)
-              Country Code: IN
+              Channel: 36 (5GHz, 80MHz)
+              Country Code: US
               Network Type: Infrastructure
               Security: WPA2 Personal
-              Signal / Noise: -36 dBm / -95 dBm
+              Signal / Noise: -50 dBm / -95 dBm
               Transmit Rate: 1200
               MCS Index: 11
           Other Local Wi-Fi Networks:
@@ -33,12 +33,12 @@ Wi-Fi:
               Security: WPA2 Personal
             Neighbour-A:
               PHY Mode: 802.11a/n/ac
-              Channel: 36 (5GHz, 80MHz)
+              Channel: 149 (5GHz, 80MHz)
               Network Type: Infrastructure
               Security: WPA/WPA2 Personal
             Neighbour-B:
               PHY Mode: 802.11ax
-              Channel: 157 (5GHz, 80MHz)
+              Channel: 44 (5GHz, 80MHz)
               Network Type: Infrastructure
               Security: WPA2 Personal
             Neighbour-C:

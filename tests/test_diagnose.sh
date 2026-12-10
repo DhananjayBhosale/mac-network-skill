@@ -9,7 +9,7 @@ mac.os	Darwin
 mac.iface_kind	wifi
 wifi.connected	1
 wifi.band	5
-wifi.channel	149
+wifi.channel	36
 wifi.width	80
 wifi.rssi	-45
 wifi.noise	-95
@@ -89,16 +89,16 @@ check "signal listed as fine" grep -q '^OK	Wi-Fi signal' "$OUT/last"
 check "no fixes offered" not grep -q '^X' "$OUT/last"
 
 echo "-- bufferbloat"
-scenario nq.ok=1 nq.dl=172.6 nq.ul=109.0 nq.idle_ms=75 nq.loaded_ms=176 nq.added_ms=102 nq.rpm=340 nq.grade=Medium
+scenario nq.ok=1 nq.dl=100 nq.ul=50 nq.idle_ms=20 nq.loaded_ms=130 nq.added_ms=110 nq.rpm=462 nq.grade=Medium
 check "top cause is bufferbloat" [ "$(top)" = bufferbloat ]
-check "score 65 for +102 ms" [ "$(score bufferbloat)" = 65 ]
+check "score 65 for +110 ms" [ "$(score bufferbloat)" = 65 ]
 check "QoS on" change qos-adaptive qos_enable 0 1
 check "adaptive type already 1: not listed" not grep -q '^P	qos-adaptive	qos_type' "$OUT/last"
-check "download limit 90% in kbit/s" change qos-adaptive qos_ibw 0 155340
-check "upload limit 90% in kbit/s" change qos-adaptive qos_obw 0 98100
+check "download limit 90% in kbit/s" change qos-adaptive qos_ibw 0 90000
+check "upload limit 90% in kbit/s" change qos-adaptive qos_obw 0 45000
 check "QoS fix ready" [ "$(ready qos-adaptive)" = yes ]
 check "QoS restarts qos and firewall only" sh -c "[ \"\$(grep '^S	qos-adaptive' '$OUT/last' | cut -f3 | paste -sd, -)\" = restart_qos,restart_firewall ]"
-scenario nq.ok=1 nq.dl=172.6 nq.ul=109.0 nq.idle_ms=75 nq.loaded_ms=176 nq.added_ms=102 nq.rpm=340 router.nv.TM_EULA=0
+scenario nq.ok=1 nq.dl=100 nq.ul=50 nq.idle_ms=20 nq.loaded_ms=130 nq.added_ms=110 nq.rpm=462 router.nv.TM_EULA=0
 check "QoS blocked until the terms are accepted" sh -c "[ \"\$(awk -F'\t' '\$1==\"X\" && \$2==\"qos-adaptive\"{print \$4}' '$OUT/last')\" != yes ]"
 scenario nq.ok=1 nq.idle_ms=20 nq.loaded_ms=40 nq.added_ms=20 nq.rpm=1500
 check "+20 ms is fine" not finding bufferbloat
@@ -192,7 +192,7 @@ scenario ping.cf.loss=5 ping.gg.loss=5
 check "loss on a quiet line points at the provider" [ "$(score isp-loss)" = 70 ]
 scenario ping.router.loss=2.5
 check "one lost ping in 40 is not a cause" not finding lan-loss
-scenario nq.ok=1 nq.dl=172.6 nq.ul=109.0 nq.idle_ms=75 nq.loaded_ms=176 nq.added_ms=102
+scenario nq.ok=1 nq.dl=100 nq.ul=50 nq.idle_ms=20 nq.loaded_ms=130 nq.added_ms=110
 check "bufferbloat is a symptom" [ "$(kind bufferbloat)" = symptom ]
 
 echo "-- QoS is offered only when the measurement can be trusted"
@@ -243,7 +243,7 @@ scenario router.pinned_now=02:00:00:00:00:aa router.model=RT-EXAMPLE
 check "first login asks the owner to check the router" grep -q '^OK	First login: this router (RT-EXAMPLE, hardware address 02:00:00:00:00:aa)' "$OUT/last"
 
 echo "-- not logged in to the router"
-scenario router.login=no_credentials nq.ok=1 nq.dl=172.6 nq.ul=109.0 nq.idle_ms=75 nq.loaded_ms=176 nq.added_ms=102
+scenario router.login=no_credentials nq.ok=1 nq.dl=100 nq.ul=50 nq.idle_ms=20 nq.loaded_ms=130 nq.added_ms=110
 check "says how to save the login" grep -q '^NC	Router: no login saved. Save it once in Terminal: security add-generic-password -s asus-router -a <admin-username> -w' "$OUT/last"
 check "fix waits for the login" sh -c "awk -F'\t' '\$1==\"X\" && \$2==\"qos-adaptive\"' '$OUT/last' | grep -q ."
 check "Low Data Mode listed as not checked" grep -q '^NC	Low Data Mode' "$OUT/last"

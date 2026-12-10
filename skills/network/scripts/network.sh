@@ -18,7 +18,7 @@
 # Before a change, the current values are saved to
 # ~/.config/network-skill/backups/<time>.tsv (and .json).
 # Settings file (optional): ~/.config/network-skill/config with lines
-# ROUTER_URL=http://192.168.50.1, ROUTER_USER=admin, PLAN_DOWN_MBPS=300, PLAN_UP_MBPS=100.
+# ROUTER_URL=http://192.168.50.1 (the ASUS default address), ROUTER_USER=admin, PLAN_DOWN_MBPS=300, PLAN_UP_MBPS=100.
 
 set -u
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd -P)

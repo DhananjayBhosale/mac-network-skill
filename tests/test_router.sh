@@ -42,7 +42,7 @@ check "wired clients" fact_is router.clients.wired 1
 check "weak clients (signal only)" fact_is router.clients.weak 1
 check "weak client uses its nickname" fact_is router.client.weak.1 "Kitchen phone|2.4|-78|26"
 check "offline client ignored" not has_line 'Old-D'
-check "control channels" fact_is router.wl1.channel 149
+check "control channels" fact_is router.wl1.channel 36
 check "2.4 GHz control channel" fact_is router.wl0.channel 6
 login_ready; ROUTER_SAMPLE_TEST=1 run_router survey
 check "internet load read from the raw netdev block" has_line '^router.wan.rx_mbps	[1-9]'

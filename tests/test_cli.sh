@@ -17,7 +17,7 @@ run_net check
 check "check exits 0" [ $? = 0 ]
 check "headline: the busy app in the fixture" has_line 'mainly because an app on this Mac is using the network heavily'
 check "the app is named with its rate" has_line 'Sync Agent moved 100 Mbps'
-check "Wi-Fi line" has_line 'Wi-Fi at this Mac: 5 GHz channel 149, 80 MHz'
+check "Wi-Fi line" has_line 'Wi-Fi at this Mac: 5 GHz channel 36, 80 MHz'
 check "router ping line" has_line 'Ping to the router: 4.2 ms'
 check "login help shown" has_line 'security add-generic-password -s asus-router'
 check "warns about the router session" grep -q 'one admin login at a time' "$OUT/last.err"
@@ -43,7 +43,7 @@ check "headline names a measured cause" has_line 'Your network is slow mainly be
 check "bufferbloat listed" has_line 'bufferbloat'
 check "busy router processor is a risk" has_line "router's processor is very busy"
 check "risk section" has_line 'Could also matter'
-check "speed line" has_line 'Speed: 173 Mbps down, 109 Mbps up'
+check "speed line" has_line 'Speed: 100 Mbps down, 50 Mbps up'
 check "router line" has_line 'Router: RT-EXAMPLE Pro, firmware 3.0.0.6.102_37526 (stock), up 12 days'
 check "fixes listed, nothing changed" has_line 'Router fixes (nothing has been changed)'
 check "QoS held back while the processor is busy" has_line "Cannot apply yet: the router's processor is already busy"
@@ -121,7 +121,7 @@ login_ready; touch "$RT/cpu_idle"
 run_net deep
 run_net fix --only qos-adaptive; C=$(code)
 check "QoS dry run" has_line 'qos_enable: 0 -> 1'
-check "download limit is 90% of the measured speed" has_line 'qos_ibw: .* -> 155340'
+check "download limit is 90% of the measured speed" has_line 'qos_ibw: .* -> 90000'
 run_net fix --apply --confirm "$C"
 check "QoS apply exits 0" [ $? = 0 ]
 check "QoS on at the router" grep -q "^qos_enable	1" "$RT/nvram.tsv"

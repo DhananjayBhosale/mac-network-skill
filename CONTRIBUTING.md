@@ -37,7 +37,7 @@ Tests run against recorded router and Mac output in `tests/fixtures/`.
 **Never commit a real capture.** Redact before you save a fixture:
 
 - MAC addresses
-- IP addresses, except documentation ranges (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`) and private example addresses such as `192.168.50.1`
+- IP addresses, except documentation ranges (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`) and private example addresses such as `192.168.50.1` (the ASUS default address)
 - network names (SSIDs)
 - device names and nicknames
 - WAN addresses and your provider's name servers

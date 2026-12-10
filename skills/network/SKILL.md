@@ -30,7 +30,7 @@ PLAN_DOWN_MBPS=300
 PLAN_UP_MBPS=100
 ```
 
-`ROUTER_URL` defaults to the Mac's default gateway; `ROUTER_USER` to the account of the Keychain item; the plan speeds let the check spot a line that is slower than paid for.
+`ROUTER_URL` defaults to the Mac's default gateway (192.168.50.1 is the ASUS default address); `ROUTER_USER` to the account of the Keychain item; the plan speeds let the check spot a line that is slower than paid for.
 
 The router login is the Keychain item with service `asus-router` and account = the admin username. The user creates it once in Terminal; `security` asks for the password:
 
@@ -64,15 +64,15 @@ If it is slow only at certain times, offer `watch`. It pings every second the wh
 
 ## Step 2: Report
 
-Give the user the script's report, shortened only where it repeats. Keep its shape:
+Give the user the script's report, shortened only where it repeats. Keep its shape (the numbers below are made up):
 
 ```text
 Your network is slow mainly because latency jumps when the line is busy (bufferbloat).
 
 What was measured
-  Wi-Fi at this Mac: 5 GHz channel 149, 80 MHz, 802.11ax; signal -36 dBm, 59 dB above the noise; link 1200 Mbps
-  Router: RT-AX86U Pro, firmware 3.0.0.6.102_37526 (stock), up 12 days; processor 34% busy, memory 61%; 14 devices online
-  Speed: 173 Mbps down, 109 Mbps up; latency 75 ms idle, 176 ms when the line is busy
+  Wi-Fi at this Mac: 5 GHz channel 36, 80 MHz, 802.11ax; signal -50 dBm, 45 dB above the noise; link 1200 Mbps
+  Router: RT-AX-EXAMPLE, firmware 3.0.0.6.102_00000 (stock), up 12 days; processor 34% busy, memory 61%; 14 devices online
+  Speed: 100 Mbps down, 50 Mbps up; latency 20 ms idle, 130 ms when the line is busy
 
 Causes, most likely first
   1. [strong] Latency jumps when the line is busy (bufferbloat)
