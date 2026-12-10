@@ -21,7 +21,7 @@ Every finding `scripts/diagnose.awk` can report. Each has an id, a score from 0 
 | `busy-line` | Router's internet traffic at 60%+ of the measured (or plan) speed, or 50+ Mbps when no speed is known | 50 (35 without a speed) | — |
 | `mac-app` | One app on this Mac moves 5+ Mbps (`nettop`) | 45 at 30+ Mbps, else 25 | — |
 | `bufferbloat` | Latency under load minus idle (`networkQuality`) is +50 ms or more | 80 at +200, 65 at +100, 40 at +50 | `qos-adaptive` |
-| `isp-loss` | At least 2 pings and 2% lost to the internet while none are lost to the router | 70 | — |
+| `isp-loss` | At least 2 pings and 2% lost to the internet while none are lost to the router | 70; 40 when the line was nearly full at the time (`busy-line`), since a full line drops packets by itself | — |
 | `isp-latency` | Internet ping is more than 80 ms above the router ping | 45 | — |
 | `below-plan` | Download under 60% of `PLAN_DOWN_MBPS`, and (on Wi-Fi) under 35% of the link rate | 60 | — |
 | `wifi-limit` | Download is 40%+ of the Wi-Fi link rate (and not far below the plan) | 45 | — |

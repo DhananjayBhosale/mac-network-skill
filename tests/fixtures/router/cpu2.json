@@ -1,4 +1,12 @@
 {
-"cpu_usage":{"cpu1_total":"1000400","cpu1_usage":"200360","cpu2_total":"1000400","cpu2_usage":"300380","cpu3_total":"1000400","cpu3_usage":"100340","cpu4_total":"1000400","cpu4_usage":"100320"},
-"netdev":{"INTERNET_rx":"0x12FAF080","INTERNET_tx":"0x0112A880","WIRED_rx":"0x2","WIRED_tx":"0x2"}
+"cpu_usage":{{"cpu0":{"total":"1000400","usage":"200360"},"cpu1":{"total":"1000400","usage":"300380"},"cpu2":{"total":"1000400","usage":"100340"},"cpu3":{"total":"1000400","usage":"100320"}}
+},
+"netdev":{
+netdev = {
+ 'BRIDGE':{rx:0x2,tx:0x2}
+,'INTERNET':{rx:0x12FAF080,tx:0x0112A880}
+,'WIRED':{rx:0x2,tx:0x2}
+,'WIRELESS0':{rx:0x2,tx:0x2}
+,'WIRELESS1':{rx:0x2,tx:0x2}
+}}
 }

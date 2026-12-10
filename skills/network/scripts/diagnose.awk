@@ -135,11 +135,12 @@ END {
   rx = n("router.wan.rx_mbps"); tx = n("router.wan.tx_mbps")
   capd = have_nq ? dl : n("plan.down"); capu = have_nq ? ul : n("plan.up")
   if (has("router.wan.rx_mbps")) {
-    busy = ""
+    busy = ""; line_busy = 0
     if (capd > 0 && rx >= 0.6 * capd && rx >= 5) busy = "downloading " r1(rx) " Mbps, about " r1(rx * 100 / capd) "% of the line"
     else if (capd == 0 && rx >= 50) busy = "downloading " r1(rx) " Mbps"
     if (capu > 0 && tx >= 0.6 * capu && tx >= 2) busy = busy (busy != "" ? " and " : "") "uploading " r1(tx) " Mbps, about " r1(tx * 100 / capu) "% of the upload"
     if (busy != "") {
+      line_busy = 1
       finding(capd > 0 || capu > 0 ? 50 : 35, "busy-line", "symptom", "something is using most of the internet line",
         "While checking, the router was " busy ".", "",
         "Find the device on the router's Traffic Analyzer or Network Map page. Adaptive QoS keeps others usable meanwhile.")
@@ -196,7 +197,12 @@ END {
   if (has("series.cf.loss") && lost("series.cf") > ilost) { il = n("series.cf.loss"); ilost = lost("series.cf") }
   ia = n("ping.cf.avg"); if (has("ping.gg.avg") && (ia == 0 || n("ping.gg.avg") < ia)) ia = n("ping.gg.avg")
   if (f["ping.cf.ok"] == "1" && il < 100) {
-    if (ilost >= 2 && il >= 2 && rlost == 0) {
+    if (ilost >= 2 && il >= 2 && rlost == 0 && line_busy) {
+      # A full line drops packets by itself; do not blame the provider for that.
+      finding(40, "isp-loss", "symptom", "packets are lost beyond the router while the line is busy",
+        il "% of pings to the internet were lost (" ilost " pings), none to the router. The line was nearly full at the time, which alone can drop packets.", "",
+        "Check again when nobody is downloading. If the loss stays, restart the modem or fibre box, then report it to your provider.")
+    } else if (ilost >= 2 && il >= 2 && rlost == 0) {
       finding(70, "isp-loss", "symptom", "packets are lost beyond the router, on the provider's side",
         il "% of pings to the internet were lost (" ilost " pings), while none were lost to the router.", "",
         "Restart the modem or fibre box. If it continues, report the loss to your internet provider with these numbers.")
@@ -294,7 +300,8 @@ END {
   else if (st == "unreachable" || f["router.reachable"] == "0") nc("Router: its web page did not answer")
   else if (st == "skipped") nc("Router: skipped (--no-router)")
   if (has("router.pinned_now")) ok("First login: this router (" f["router.model"] ", hardware address " f["router.pinned_now"] ") is now the only one the skill sends the login to. Check it is yours.")
-  if (logged && !has("router.cpu_pct")) nc("Router processor, memory and devices: could not be read (needs jq or python3)")
+  if (logged && !has("router.cpu_pct")) nc("Router processor and memory: the router's answer could not be read")
+  if (logged && !has("router.clients.total")) nc("Router devices: the device list could not be read" (f["router.json_plain"] == "1" ? " (it needs jq or python3)" : ""))
   if (f["mac.os"] == "Darwin" && f["wifi.connected"] != "1" && (f["mac.iface_kind"] == "wifi" || (f["wifi.connected"] == "" && f["mac.iface_kind"] != "wired")))
     nc("Wi-Fi details: could not be read, so no Wi-Fi finding was possible")
   if (f["nq.ok"] != "1") nc(f["nq.missing"] == "1" ? "Speed and bufferbloat: networkQuality is not on this system" : "Speed and latency under load: run the deep check (a 20-second load test)")

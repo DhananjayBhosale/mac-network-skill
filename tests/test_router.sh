@@ -43,6 +43,10 @@ check "weak clients (signal only)" fact_is router.clients.weak 1
 check "weak client uses its nickname" fact_is router.client.weak.1 "Kitchen phone|2.4|-78|26"
 check "offline client ignored" not has_line 'Old-D'
 check "control channels" fact_is router.wl1.channel 149
+check "2.4 GHz control channel" fact_is router.wl0.channel 6
+login_ready; ROUTER_SAMPLE_TEST=1 run_router survey
+check "internet load read from the raw netdev block" has_line '^router.wan.rx_mbps	[1-9]'
+check "device list readable: no plain-reader note" not has_line 'router.json_plain' 
 check "radar in the last day" fact_is router.log.radar 1
 check "WAN drop in the last day; the older one is left out" fact_is router.log.wan_drops 1
 check "settings stored" fact_is router.nv.bwdpi_db_enable 1
@@ -68,6 +72,8 @@ for r in python3 plain; do
   NETWORK_SKILL_JSON=$r run_router survey
   check "$r: firmware" fact_is router.fw 3.0.0.6.102_37526
   [ "$r" = python3 ] && check "$r: clients" fact_is router.clients.total 3
+  check "$r: processor read without a JSON reader" fact_is router.cpu_pct 88
+  [ "$r" = plain ] && check "plain: says the device list needs jq or python3" fact_is router.json_plain 1
 done
 
 echo "-- legacy login.cgi"

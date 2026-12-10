@@ -102,7 +102,8 @@ measured() { # FACTS
     else if (f["mac.iface_kind"] == "wired") print "  This Mac is on a wired connection (" f["mac.iface"] ")"
     if (f["router.login"] == "ok") {
       up = has("router.uptime_s") ? sprintf(", up %d days", f["router.uptime_s"] / 86400) : ""
-      printf "  Router: %s, firmware %s (%s)%s; processor %s%% busy, memory %s%%; %s devices online\n", f["router.model"], f["router.fw"], f["router.fw_kind"], up, f["router.cpu_pct"], f["router.mem_pct"], f["router.clients.total"]
+      load = (has("router.cpu_pct") ? "; processor " f["router.cpu_pct"] "% busy" : "") (has("router.mem_pct") ? ", memory " f["router.mem_pct"] "%" : "") (has("router.clients.total") ? "; " f["router.clients.total"] " devices online" : "")
+      printf "  Router: %s, firmware %s (%s)%s%s\n", f["router.model"], f["router.fw"], f["router.fw_kind"], up, load
     } else if (has("router.model")) printf "  Router: %s (not logged in)\n", f["router.model"]
     if (has("ping.router.avg")) printf "  Ping to the router: %s ms, varies by %s ms, %s%% lost\n", r(f["ping.router.avg"], 1), r(f["ping.router.jitter"], 1), f["ping.router.loss"]
     if (has("ping.cf.avg")) printf "  Ping to the internet: %s ms (1.1.1.1), %s ms (8.8.8.8), %s%% / %s%% lost\n", r(f["ping.cf.avg"], 1), r(f["ping.gg.avg"], 1), f["ping.cf.loss"], f["ping.gg.loss"]

@@ -300,15 +300,14 @@ survey() {
   _t1=$(date +%s); sleep "${ROUTER_SAMPLE:-3}"
   appget "cpu_usage(appobj);netdev(appobj)" "$W/s2.json"
   _t2=$(date +%s)
-  json_flatten "$W/s1.json" > "$W/s1.tsv" 2>/dev/null
-  json_flatten "$W/s2.json" > "$W/s2.tsv" 2>/dev/null
-  load_facts "$W/s1.tsv" "$W/s2.tsv" $((_t2 - _t1)) >> "$FACTS"
+  load_facts "$W/s1.json" "$W/s2.json" $((_t2 - _t1)) >> "$FACTS"
 
+  case "${NETWORK_SKILL_JSON:-auto}" in plain) fact router.json_plain 1 ;; auto) have jq || have python3 || fact router.json_plain 1 ;; esac
   appget "get_clientlist(appobj)" "$W/clients.json"
   json_flatten "$W/clients.json" 2>/dev/null | client_facts >> "$FACTS"
 
   appget "wl_control_channel(appobj)" "$W/chan.json"
-  json_flatten "$W/chan.json" 2>/dev/null | awk -F'\t' '$1 ~ /^wl_control_channel\.[0-9]+$/ { split($1, a, "."); if ($2 ~ /^[0-9]+$/) print "router.wl" a[2] ".channel\t" $2 }' >> "$FACTS"
+  chan_facts "$W/chan.json" | awk -F'\t' '{ print "router.wl" $1 ".channel\t" $2 }' >> "$FACTS"
 
   if rcurl -o "$W/log.html" "$URL/Main_LogStatus_Content.asp" && [ -s "$W/log.html" ]; then
     _up=$(get router.uptime_s)
@@ -316,37 +315,65 @@ survey() {
       parse_syslog "${NETWORK_SKILL_NOW:-$(date '+%Y %m %d %H %M %S')}" "${_up:-}" "$STATE_DIR/applies.log" >> "$FACTS"
   fi
   logout
+  # ROUTER_CAPTURE_DIR: keep the raw load and channel answers, to build fixtures from.
+  # Never the cookies, the login answer, the client list or the log. Never commit them.
+  if [ -n "${ROUTER_CAPTURE_DIR:-}" ] && mkdir -p "$ROUTER_CAPTURE_DIR"; then
+    chmod 700 "$ROUTER_CAPTURE_DIR"
+    for _f in s1.json s2.json chan.json; do [ -f "$W/$_f" ] && cp "$W/$_f" "$ROUTER_CAPTURE_DIR/$_f"; done
+  fi
   cat "$FACTS"
 }
 
-# load_facts SAMPLE1 SAMPLE2 SECONDS - CPU, memory, uptime and internet throughput.
+# load_facts SAMPLE1 SAMPLE2 SECONDS - CPU, memory, uptime and internet throughput
+# from two raw appGet answers. The router's answer is not valid JSON
+# ("cpu_usage":{{...}}, a JavaScript "netdev = {...}" block, unquoted keys), so it
+# is read as text, without a JSON reader.
 load_facts() {
-  awk -F'\t' -v secs="$3" '
+  awk -v secs="$3" '
   function hex(s,   i, c, v) { v = 0; s = tolower(s); sub(/^0x/, "", s)
     for (i = 1; i <= length(s); i++) { c = index("0123456789abcdef", substr(s, i, 1)); if (!c) return -1; v = v * 16 + c - 1 }
     return v }
+  # num(text, label) - the number after "label":"  (or label:) in text.
+  function num(t, l,   i) { i = index(t, l); if (!i) return ""; t = substr(t, i + length(l)); sub(/^"?[ :]*"?/, "", t)
+    if (!match(t, /^(0x)?[0-9A-Fa-f]+/)) return ""; return substr(t, 1, RLENGTH) }
   FNR == 1 { f++ }
-  { k = $1; v = $2 }
-  k ~ /^cpu_usage\.cpu[0-9]+_(total|usage)$/ { split(k, a, "."); c[f, a[2]] = v + 0; if (f == 1) cpus[a[2]] = 1 }
-  k ~ /^netdev\.INTERNET_(rx|tx)$/ { n[f, k] = hex(v) }
-  k == "memory_usage.mem_total" { mt = v + 0 } k == "memory_usage.mem_used" { mu = v + 0 } k == "memory_usage.mem_free" { mf = v + 0 }
-  k == "uptime" && match(v, /[0-9]+ secs since boot/) { up = substr(v, RSTART, RLENGTH); sub(/ .*/, "", up) }
+  { txt[f] = txt[f] $0 }
   END {
+    for (f = 1; f <= 2; f++) {
+      t = txt[f]
+      # cpuN:{"total":"…","usage":"…"}
+      while (match(t, /"cpu[0-9]+": *\{[^}]*\}/)) {
+        m = substr(t, RSTART, RLENGTH); t = substr(t, RSTART + RLENGTH)
+        id = m; sub(/^"/, "", id); sub(/".*/, "", id)
+        ct[f, id] = num(m, "\"total\"") + 0; cu[f, id] = num(m, "\"usage\"") + 0
+        if (f == 1) cpus[id] = 1
+      }
+      t = txt[f]
+      if (match(t, /.INTERNET.: *\{[^}]*\}/)) { m = substr(t, RSTART, RLENGTH); rx[f] = hex(num(m, "rx")); tx[f] = hex(num(m, "tx")) }
+    }
+    t = txt[1]
+    if (match(t, /"memory_usage": *\{+[^}]*\}/)) { m = substr(t, RSTART, RLENGTH); mt = num(m, "\"total\"") + 0; mf = num(m, "\"free\"") + 0; mu = num(m, "\"used\"") + 0 }
+    if (match(t, /[0-9]+ secs since boot/)) { up = substr(t, RSTART, RLENGTH); sub(/ .*/, "", up) }
     worst = -1; sum = 0; cores = 0
-    for (key in cpus) { if (key !~ /_total$/) continue
-      u = key; sub(/_total$/, "_usage", u)
-      dt = c[2, key] - c[1, key]; du = c[2, u] - c[1, u]
-      if (dt > 0) { p = du * 100 / dt; sum += p; cores++; if (p > worst) worst = p } }
+    for (id in cpus) {
+      dt = ct[2, id] - ct[1, id]; du = cu[2, id] - cu[1, id]
+      if (dt > 0 && du >= 0) { p = du * 100 / dt; sum += p; cores++; if (p > worst) worst = p } }
     if (cores > 0) { printf "router.cpu_pct\t%.0f\n", sum / cores; printf "router.cpu_max_pct\t%.0f\n", worst }
     if (mt > 0) { if (mu == 0 && mf > 0) mu = mt - mf; printf "router.mem_pct\t%.0f\n", mu * 100 / mt }
     if (up != "") print "router.uptime_s\t" up
     if (secs > 0) {
-      rx1 = n[1, "netdev.INTERNET_rx"]; rx2 = n[2, "netdev.INTERNET_rx"]
-      tx1 = n[1, "netdev.INTERNET_tx"]; tx2 = n[2, "netdev.INTERNET_tx"]
-      if (rx1 != "" && rx2 != "" && rx1 >= 0 && rx2 >= rx1) printf "router.wan.rx_mbps\t%.1f\n", (rx2 - rx1) * 8 / secs / 1000000
-      if (tx1 != "" && tx2 != "" && tx1 >= 0 && tx2 >= tx1) printf "router.wan.tx_mbps\t%.1f\n", (tx2 - tx1) * 8 / secs / 1000000
+      if ((1 in rx) && (2 in rx) && rx[1] >= 0 && rx[2] >= rx[1]) printf "router.wan.rx_mbps\t%.1f\n", (rx[2] - rx[1]) * 8 / secs / 1000000
+      if ((1 in tx) && (2 in tx) && tx[1] >= 0 && tx[2] >= tx[1]) printf "router.wan.tx_mbps\t%.1f\n", (tx[2] - tx[1]) * 8 / secs / 1000000
     }
   }' "$1" "$2"
+}
+
+# chan_facts FILE - "band<TAB>channel" for each radio, from the raw
+# wl_control_channel answer ({["6", "149"]}, also not valid JSON).
+chan_facts() {
+  awk '{ t = t $0 } END { if (!match(t, /\[[^]]*\]/)) exit
+    n = split(substr(t, RSTART + 1, RLENGTH - 2), a, ",")
+    for (i = 1; i <= n; i++) { v = a[i]; gsub(/[^0-9]/, "", v); if (v != "") print (i - 1) "\t" v } }' "$1"
 }
 
 # client_facts - flattened get_clientlist -> counts per band, and the online
@@ -513,7 +540,7 @@ apply_plan() {
   done < "$W/plan.okus"
   case "$_svcs" in *restart_wireless*)
     appget "wl_control_channel(appobj)" "$W/chan.json"
-    json_flatten "$W/chan.json" 2>/dev/null | awk -F'\t' '$1 ~ /^wl_control_channel\.[0-9]+$/ { split($1, a, "."); printf "LIVE\twl%s channel\t%s\n", a[2], $2 }' ;;
+    chan_facts "$W/chan.json" | awk -F'\t' '{ printf "LIVE\twl%s channel\t%s\n", $1, $2 }' ;;
   esac
   logout
   return "$_rc"

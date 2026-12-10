@@ -1,6 +1,14 @@
 {
-"cpu_usage":{"cpu1_total":"1000000","cpu1_usage":"200000","cpu2_total":"1000000","cpu2_usage":"300000","cpu3_total":"1000000","cpu3_usage":"100000","cpu4_total":"1000000","cpu4_usage":"100000"},
-"netdev":{"INTERNET_rx":"0x10000000","INTERNET_tx":"0x01000000","WIRED_rx":"0x1","WIRED_tx":"0x1"},
-"memory_usage":{"mem_total":"1048576","mem_free":"419430","mem_used":"629146"},
+"cpu_usage":{{"cpu0":{"total":"1000000","usage":"200000"},"cpu1":{"total":"1000000","usage":"300000"},"cpu2":{"total":"1000000","usage":"100000"},"cpu3":{"total":"1000000","usage":"100000"}}
+},
+"netdev":{
+netdev = {
+ 'BRIDGE':{rx:0x1,tx:0x1}
+,'INTERNET':{rx:0x10000000,tx:0x01000000}
+,'WIRED':{rx:0x1,tx:0x1}
+,'WIRELESS0':{rx:0x1,tx:0x1}
+,'WIRELESS1':{rx:0x1,tx:0x1}
+}},
+"memory_usage":{{"total":"1048576","free":"419430","used":"629146"}},
 "uptime":"Wed, 09 Dec 2026 17:00:00 +0530(1036800 secs since boot)"
 }

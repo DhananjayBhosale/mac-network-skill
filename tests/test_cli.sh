@@ -49,6 +49,7 @@ check "fixes listed, nothing changed" has_line 'Router fixes (nothing has been c
 check "QoS held back while the processor is busy" has_line "Cannot apply yet: the router's processor is already busy"
 check "logged out" ev LOGOUT
 check "deep changed nothing" not ev APPLY
+check "no empty values in the router line" not has_line 'processor % busy\|memory %;' 
 check "password not leaked" no_leak
 
 echo "-- deep --json"

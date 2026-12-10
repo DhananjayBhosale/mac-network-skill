@@ -185,6 +185,11 @@ scenario router.fw_update=1 vpn.active=1 vpn.names=Tunnel proxy.on=1
 check "firmware is a risk, not a symptom" [ "$(kind old-firmware)" = risk ]
 check "a VPN that is not the default route is small" [ "$(score mac-vpn)" = 15 ]
 check "a proxy is a risk" [ "$(kind mac-proxy)" = risk ]
+scenario ping.cf.loss=5 ping.gg.loss=5 router.wan.rx_mbps=120 plan.down=150
+check "loss on a full line is not blamed on the provider" [ "$(score isp-loss)" = 40 ]
+check "the busy line is named" finding busy-line
+scenario ping.cf.loss=5 ping.gg.loss=5
+check "loss on a quiet line points at the provider" [ "$(score isp-loss)" = 70 ]
 scenario ping.router.loss=2.5
 check "one lost ping in 40 is not a cause" not finding lan-loss
 scenario nq.ok=1 nq.dl=172.6 nq.ul=109.0 nq.idle_ms=75 nq.loaded_ms=176 nq.added_ms=102

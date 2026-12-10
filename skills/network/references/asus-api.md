@@ -28,7 +28,7 @@ The request body goes to `curl` through standard input (`--data-binary @-`), and
 
 ## Reading
 
-`GET /appGet.cgi?hook=<hook1>%3B<hook2>…` returns JSON. Hooks used:
+`GET /appGet.cgi?hook=<hook1>%3B<hook2>…` returns JSON-like text. Only some hooks give valid JSON (`nvram_get`, `get_clientlist`); `cpu_usage` answers `{{"cpu0":{"total":"…","usage":"…"},…}}`, `netdev` a JavaScript block `netdev = { 'INTERNET':{rx:0x…,tx:0x…} }`, and `wl_control_channel` `{["7", "149"]}`. Those three, plus `memory_usage` and `uptime`, are read as text, without a JSON reader. Hooks used:
 
 | Hook | What it gives |
 |---|---|

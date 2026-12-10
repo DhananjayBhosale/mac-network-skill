@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Router processor, memory, internet load and control channels were never read on real hardware: the router's answers for these are not valid JSON. They are now read as text, with no JSON reader needed. Found on the first live run against a real router.
+- The report no longer prints empty router values ("processor % busy").
+- Lost pings while the line is nearly full are no longer blamed on the provider as a strong cause.
+
 ## 0.1.0 - 2026-12-09
 
 First release.
